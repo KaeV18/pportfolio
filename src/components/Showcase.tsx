@@ -39,8 +39,15 @@ export default function Showcase({ name, claim, steps, portrait }: { name: strin
       imgs.current.forEach((el, k) => {
         if (!el || k === 0) return;
         const d = 1 - ease(clamp(f - (k - 1)));
+        if (portrait) {
+          /* phone stays pinned: the next screen fades in over the last one in the same place */
+          el.style.transform = "none";
+          el.style.opacity = String(1 - d);
+          el.style.boxShadow = "none";
+          return;
+        }
         el.style.transform = `translate3d(0,${d * 102}%,0)`;
-        el.style.boxShadow = !portrait && d < 0.98 ? "0 -18px 40px -22px rgba(15,27,45,.28)" : "none";
+        el.style.boxShadow = d < 0.98 ? "0 -18px 40px -22px rgba(15,27,45,.28)" : "none";
       });
       txt.current.forEach((el, k) => {
         if (!el) return;
