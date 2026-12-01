@@ -1,8 +1,9 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Clock from "./Clock";
+import Coffee from "./Coffee";
 import { site } from "@/content/site";
 
 const st = (i: number) => ({ "--i": i } as React.CSSProperties);
@@ -10,6 +11,8 @@ const st = (i: number) => ({ "--i": i } as React.CSSProperties);
 export default function Sidebar() {
   const path = usePathname() ?? "/";
   const [open, setOpen] = useState(false);
+  const asideRef = useRef<HTMLElement>(null);
+  useEffect(() => { if (open && asideRef.current) asideRef.current.scrollTop = 0; }, [open]);
 
   useEffect(() => setOpen(false), [path]);
   useEffect(() => {
@@ -19,7 +22,7 @@ export default function Sidebar() {
   }, []);
 
   return (
-    <aside className={`side${open ? " open" : ""}`}>
+    <aside ref={asideRef} className={`side${open ? " open" : ""}`}>
       <div className="side-top">
         <Link href="/" className="wordmark">{site.name}</Link>
         <div className="top-actions">
@@ -38,7 +41,8 @@ export default function Sidebar() {
 
       <div className="side-body" id="side-body">
         <div className="side-inner">
-          <p className="side-intro rise" style={st(1)}>{site.role}</p>
+          <p className="side-role rise" style={st(1)}>{site.role}</p>
+          <p className="side-intro rise" style={st(1)}>{site.about.short.split(". ")[0]}.</p>
           <div className="divider" />
           <p className="side-label">Sections</p>
           <nav className="nav" aria-label="Sections">
@@ -61,7 +65,8 @@ export default function Sidebar() {
               <a className="pill" href={site.links.resume} target="_blank" rel="noopener noreferrer">Resume ↗</a>
               <a className="pill" href={site.links.email}>Email</a>
             </div>
-            <div className="divider" style={{ margin: "12px 0 6px" }} />
+            <Coffee />
+<div className="divider" style={{ margin: "12px 0 6px" }} />
             <Clock tz={site.timezone} city={site.city} />
             <div className="socials">
               {site.socials.map((s) => (
