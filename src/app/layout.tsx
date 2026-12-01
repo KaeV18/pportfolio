@@ -6,7 +6,7 @@ import Sidebar from "@/components/Sidebar";
 import Cat from "@/components/Cat";
 import { site } from "@/content/site";
 
-const poppins = Poppins({ weight: ["500", "600"], subsets: ["latin"], variable: "--poppins-font", display: "swap" });
+const poppins = Poppins({ weight: ["300", "400", "500", "600"], subsets: ["latin"], variable: "--poppins-font", display: "swap" });
 
 export const metadata: Metadata = {
   title: { default: `${site.name}, Designer`, template: `%s · ${site.name}` },
