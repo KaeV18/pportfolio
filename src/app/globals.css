@@ -840,3 +840,19 @@ body,button,input{font-family:var(--sans)}
 .side .pills .pill,.side button.coffee{display:flex;align-items:center;justify-content:center;height:42px!important;padding:0 14px!important;border-radius:21px!important;background:var(--pill)!important;color:var(--ink)!important;text-decoration:none!important;font-weight:400!important;font-size:14px!important}
 .side button.coffee{width:100%!important;align-self:stretch!important;gap:8px}
 .side .pills .pill:hover,.side button.coffee:hover{background:color-mix(in srgb,var(--pill) 88%,#000)!important}
+
+/* ============ Sidebar v6: even left and right padding ============ */
+@media (min-width:901px){
+  .side{padding:32px 16px 28px 16px}
+  .side .side-intro{max-width:none}
+}
+@media (max-width:900px){
+  .side{padding:16px 20px 14px 20px}
+  .side .side-inner{padding-right:0}
+}
+
+/* Showcase v7: portrait phone screens (EV) */
+.show-frame.portrait{width:auto;height:calc(100dvh - 120px);max-height:760px;aspect-ratio:856/1800;background:none;padding:0;box-shadow:none;border-radius:0;justify-self:center}
+.show-frame.portrait .show-screen{background:none;border-radius:0;overflow:hidden}
+.show-frame.portrait .show-img{background:none}
+@media (max-width:860px){.show-frame.portrait{height:min(56dvh,520px);max-height:none;justify-self:center}}
