@@ -9,7 +9,7 @@ const INTRO = 0.7;
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (t: number) => 1 - Math.pow(1 - t, 3);
 
-export default function Showcase({ name, claim, steps }: { name: string; claim: string; steps: ShowStep[] }) {
+export default function Showcase({ name, claim, steps, portrait }: { name: string; claim: string; steps: ShowStep[]; portrait?: boolean }) {
   const track = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   const head = useRef<HTMLDivElement>(null);
@@ -40,7 +40,7 @@ export default function Showcase({ name, claim, steps }: { name: string; claim: 
         if (!el || k === 0) return;
         const d = 1 - ease(clamp(f - (k - 1)));
         el.style.transform = `translate3d(0,${d * 102}%,0)`;
-        el.style.boxShadow = d < 0.98 ? "0 -18px 40px -22px rgba(15,27,45,.28)" : "none";
+        el.style.boxShadow = !portrait && d < 0.98 ? "0 -18px 40px -22px rgba(15,27,45,.28)" : "none";
       });
       txt.current.forEach((el, k) => {
         if (!el) return;
@@ -61,7 +61,7 @@ export default function Showcase({ name, claim, steps }: { name: string; claim: 
       window.removeEventListener("resize", on);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, [n]);
+  }, [n, portrait]);
 
   return (
     <div className="show" ref={track} style={{ height: `${(n - 1 + INTRO) * 78 + 100}vh` }} id="screens" data-sec>
@@ -78,7 +78,7 @@ export default function Showcase({ name, claim, steps }: { name: string; claim: 
             </div>
           ))}
         </div>
-        <div className="show-frame" ref={frame}>
+        <div className={portrait ? "show-frame portrait" : "show-frame"} ref={frame}>
           <div className="show-screen">
             {steps.map((s, k) => (
               <div className="show-img" key={s.src} ref={(el) => { imgs.current[k] = el; }}>
