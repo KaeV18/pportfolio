@@ -12,6 +12,11 @@ export const site = {
     email: "mailto:kenishav06@gmail.com",
     credit: "https://www.youtube.com/watch?v=6MAzUT1YhWE&t=22s",
   },
+  coffee: {
+    upiId: "8447291301@ybl",
+    upiName: "Kenisha Verma",
+    note: "Hey, I'm Kenisha. I run on chai, music and too many ideas at 2am. If something I made or shared made your day a little better, you can buy me a chai and fuel the next one. Thank you, truly!",
+  },
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/kenishaverma" },
     { label: "Behance", href: "https://www.behance.net/kenishaverma" },
