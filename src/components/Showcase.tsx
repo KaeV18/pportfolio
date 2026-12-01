@@ -31,7 +31,7 @@ export default function Showcase({ name, claim, steps, portrait }: { name: strin
       const u = p * (n - 1 + INTRO);
       const e = ease(clamp(u / INTRO));
       const f = clamp(u - INTRO, 0, n - 1);
-      if (frame.current) frame.current.style.transform = `translate3d(0,${(1 - e) * 38}vh,0) scale(${0.86 + 0.14 * e})`;
+      if (frame.current) frame.current.style.transform = `translate3d(0,${(1 - e) * (portrait ? 4 : 38)}vh,0) scale(${(portrait ? 0.94 : 0.86) + (portrait ? 0.06 : 0.14) * e})`;
       if (head.current) {
         head.current.style.opacity = String(1 - clamp(u / (INTRO * 0.9)));
         head.current.style.transform = `translate3d(0,${-e * 40}px,0)`;
@@ -64,7 +64,7 @@ export default function Showcase({ name, claim, steps, portrait }: { name: strin
   }, [n, portrait]);
 
   return (
-    <div className="show" ref={track} style={{ height: `${(n - 1 + INTRO) * 78 + 100}vh` }} id="screens" data-sec>
+    <div className={portrait ? "show portrait" : "show"} ref={track} style={{ height: `${(n - 1 + INTRO) * 78 + 100}vh` }} id="screens" data-sec>
       <div className="show-stage">
         <div className="show-head" ref={head}>
           <h1>{name}</h1>
