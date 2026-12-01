@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Ph from "@/components/Ph";
 import Reveal from "@/components/Reveal";
 import NextPage from "@/components/NextPage";
+import Showcase from "@/components/Showcase";
 import { projects, defaultProcess } from "@/content/site";
 
 export const dynamicParams = false;
@@ -40,18 +41,17 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
     p.gallery?.length ? ["Screens", "screens"] : null,
     p.results ? ["Results", "results"] : null,
   ].filter(Boolean) as [string, string][];
+  const show = [
+    ...(p.cover ? [] : []),
+    ...(p.gallery ?? []).map((g) => {
+      const [t, ...rest] = g.caption.split(/:\s+/);
+      return { src: g.src, title: rest.length ? t : g.caption, text: rest.length ? rest.join(": ") : undefined };
+    }),
+  ];
   return (
     <>
       <Link href="/work/" className="back">← Work</Link>
-      <div className="cs-head">
-        <h1>{p.name}</h1>
-        <p>{p.claim}</p>
-      </div>
-      {p.cover ? (
-        <div className="stage big">
-          <Ph src={p.cover} label="" />
-        </div>
-      ) : null}
+      {show.length ? <Showcase name={p.name} claim={p.claim} steps={show} /> : null}
       <div className="meta-grid">
         {[["Role", p.role], ["Team", p.team], ["Timeline", p.duration], ["Tools", p.tools]].filter(([, v]) => v).map(([l, v]) => (
           <div key={l}><p className="eyebrow">{l}</p><p>{v}</p></div>
@@ -114,21 +114,6 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           <Txt>{p.solution}</Txt>
           {p.link ? <p className="txt"><a className="strong" href={p.link.href} target="_blank" rel="noopener noreferrer">{p.link.label} <span className="arrow">→</span></a></p> : null}
         </Sec>
-      ) : null}
-      {p.gallery?.length ? (
-        <Reveal>
-          <section id="screens" data-sec className="sec" aria-label="Screens">
-            <div className="sec-head"><h2>Screens</h2><span className="counter">{String(p.gallery.length).padStart(3, "0")} images</span></div>
-            <div className="shots">
-              {p.gallery.map((g, n) => (
-                <figure className={`shot${g.wide ? " wide" : ""}`} key={g.src}>
-                  <Ph lb natural src={g.src} label="" title={g.caption} />
-                  <figcaption><span className="counter">{String(n + 1).padStart(3, "0")}</span><span>{g.caption}</span></figcaption>
-                </figure>
-              ))}
-            </div>
-          </section>
-        </Reveal>
       ) : null}
       {p.results ? <Sec id="results" title="Results"><Txt>{p.results}</Txt></Sec> : null}
       <NextPage href={`/work/${next.slug}/`} title={next.name} />
