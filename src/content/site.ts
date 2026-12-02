@@ -84,7 +84,7 @@ export const projects: Project[] = [
     claim: "A Duolingo-style web app that uses your camera to teach sign language and tells you which finger is wrong.",
     role: "UX designer",
     team: "Team project",
-    duration: "Semester 5",
+    duration: "Autumn 2026",
     tools: "Figma, hand-tracking web build",
     cover: "/images/covers/signlingo.jpg",
     problem:
