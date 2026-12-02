@@ -3,7 +3,6 @@ import { Poppins } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
 import Sidebar from "@/components/Sidebar";
-import Cat from "@/components/Cat";
 import Coffee from "@/components/Coffee";
 import { site } from "@/content/site";
 
@@ -31,7 +30,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a href="#main" className="skip">Skip to content</a>
         <div className="shell">
-          <Cat />
           <Sidebar />
           <main className="main" id="main">
             {children}
@@ -45,7 +43,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </main>
         </div>
         <div className="wipe" id="wipe" aria-hidden="true" />
-        <Script src="/cat.js" strategy="afterInteractive" />
         <Script src="/scrollnext.js" strategy="afterInteractive" />
         <Script src="/lightbox.js" strategy="afterInteractive" />
         <Script src="/sections.js" strategy="afterInteractive" />
