@@ -26,7 +26,7 @@ export default function Stills() {
           </Reveal>
         ))}
       </div>
-      <NextPage href="/letterforms/" title="Letterforms" />
+      <NextPage href="/work/" title="Work" />
     </>
   );
 }
