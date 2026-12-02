@@ -10,7 +10,7 @@ const poppins = Poppins({ weight: ["300", "400", "500", "600"], subsets: ["latin
 
 export const metadata: Metadata = {
   title: { default: `${site.name}, Designer`, template: `%s · ${site.name}` },
-  description: "Portfolio of Kenisha Verma.",
+  description: "Kenisha Verma is a product design student designing for the moment something goes wrong. UX, UI and HCI work: SignLingo, EV Trip Planner, Flexprice, Tonight's Pick.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
