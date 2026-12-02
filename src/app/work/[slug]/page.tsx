@@ -5,7 +5,12 @@ import Ph from "@/components/Ph";
 import Reveal from "@/components/Reveal";
 import NextPage from "@/components/NextPage";
 import Showcase from "@/components/Showcase";
-import { projects, defaultProcess } from "@/content/site";
+import DecisionCard from "@/components/DecisionCard";
+import MetricStrip from "@/components/MetricStrip";
+import SectionNav from "@/components/SectionNav";
+import BeforeAfter from "@/components/BeforeAfter";
+import Todo from "@/components/Todo";
+import { projects, defaultProcess, showTodos } from "@/content/site";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -77,17 +82,9 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           <div key={l}><p className="eyebrow">{l}</p><p>{v}</p></div>
         ))}
       </div>
-      {p.stats?.length ? (
-        <div className="stats">
-          {p.stats.map((x) => (
-            <div className="stat" key={x.label}><b>{x.value}</b><span>{x.label}</span></div>
-          ))}
-        </div>
-      ) : null}
+      {p.stats?.length ? <MetricStrip items={p.stats} /> : null}
 
-      <nav className="cs-nav" aria-label="Case study sections">
-        {menu.map(([l, id]) => <button type="button" key={id} data-jump={id}>{l}</button>)}
-      </nav>
+      <SectionNav sections={menu.map(([label, id]) => ({ id, label }))} />
 
       {p.problem ? (
         <Reveal>
@@ -121,9 +118,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
             <div className={`decision${n % 2 ? " flip" : ""}${d.img ? "" : " noimg"}`} key={d.title}>
               {d.img ? <Ph lb natural src={d.img} label="" title={d.title} /> : null}
               <div className="d">
-                <b>{d.title}</b>
-                <p><span>Why</span>{d.why}</p>
-                <p><span>Trade-off</span>{d.tradeoff}</p>
+                <DecisionCard title={d.title} tried={d.tried} why={d.why} tradeoff={d.tradeoff} evidence={d.evidence} />
               </div>
             </div>
           ))}
@@ -135,6 +130,8 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           {p.link ? <p className="txt"><a className="strong" href={p.link.href} target="_blank" rel="noopener noreferrer">{p.link.label} <span className="arrow">→</span></a></p> : null}
         </Sec>
       ) : null}
+      {p.beforeAfter?.length ? <Sec id="before-after" title="Before and after">{p.beforeAfter.map((b) => <BeforeAfter key={b.before} {...b} />)}</Sec> : null}
+      {showTodos && p.todos?.length ? <Sec id="todo" title="Still needed from Kenisha">{p.todos.map((t) => <Todo key={t}>{t}</Todo>)}</Sec> : null}
       {p.results ? <Sec id="results" title="Results"><Txt>{p.results}</Txt></Sec> : null}
       <NextPage href={`/work/${next.slug}/`} title={next.name} />
     </>
