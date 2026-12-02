@@ -4,7 +4,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Clock from "./Clock";
 import Coffee from "./Coffee";
-import { site } from "@/content/site";
+import { site, clips, showTodos } from "@/content/site";
+
+const navItems = site.nav.filter((n) => n.href !== "/interactions/" || clips.length > 0 || showTodos);
 
 const st = (i: number) => ({ "--i": i } as React.CSSProperties);
 
@@ -66,7 +68,7 @@ export default function Sidebar() {
           <p className="side-label">Sections</p>
           <nav className="nav" aria-label="Sections">
             <ul>
-              {site.nav.map((n, i) => (
+              {navItems.map((n, i) => (
                 <li key={n.href} className="rise" style={st(i + 2)}>
                   <Link href={n.href} aria-current={path.startsWith(n.href) ? "page" : undefined}>
                     <span className="num" aria-hidden="true">0{i + 1}</span>
@@ -77,12 +79,12 @@ export default function Sidebar() {
             </ul>
           </nav>
           <div className="side-bottom rise" style={st(7)}>
-            <a className="btn-dark" href={site.links.bookCall} target="_blank" rel="noopener noreferrer">
-              Book a call<span className="go" aria-hidden="true">↗</span>
+            <a className="btn-dark" href={site.links.resume} target="_blank" rel="noopener noreferrer">
+              Resume<span className="go" aria-hidden="true">↗</span>
             </a>
             <div className="pills">
-              <a className="pill" href={site.links.resume} target="_blank" rel="noopener noreferrer">Resume ↗</a>
               <a className="pill" href={site.links.email}>Email</a>
+              <a className="pill" href={site.links.bookCall} target="_blank" rel="noopener noreferrer">Book a call ↗</a>
             </div>
 <div className="divider" style={{ margin: "12px 0 6px" }} />
             <Clock tz={site.timezone} city={site.city} />
@@ -91,11 +93,6 @@ export default function Sidebar() {
                 <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer"><span>{s.label}</span></a>
               ))}
             </div>
-            <Coffee />
-            <p className="credit">
-              Made with Claude and{" "}
-              <a href={site.links.credit} target="_blank" rel="noopener noreferrer">this Fred Again set</a>
-            </p>
           </div>
         </div>
       </div>
