@@ -35,7 +35,7 @@ export default function Home() {
         <div className="sel-grid">
           {list.map((p, i) => (
             <Link key={p.slug} href={`/work/${p.slug}/`} className="sel-item rise" style={{ "--i": i + 1 } as React.CSSProperties}>
-              <div className="sel-stage"><Ph src={p.cover} label="" /></div>
+              <div className="sel-stage"><Ph src={p.cover} label="" alt={`${p.name} project cover`} /></div>
               <div className="sel-meta">
                 <span className="counter">{pad(i + 1)}</span>
                 <h3 className="t">{p.name}</h3>
@@ -49,7 +49,7 @@ export default function Home() {
       <section className="duo2">
         <Link href="/about/" className="duo-tile">
           <span className="counter">About</span>
-          <p>{site.about.short}</p>
+          <p>{site.about.short.split(". ").slice(1).join(". ")}</p>
           <span className="strong">More about me <span className="arrow">→</span></span>
         </Link>
         <Link href="/stills/" className="duo-tile stills-tile">
