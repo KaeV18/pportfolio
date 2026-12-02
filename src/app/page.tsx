@@ -1,6 +1,9 @@
 import Link from "next/link";
 import Ph from "@/components/Ph";
-import { site, projects, stills } from "@/content/site";
+import Log from "@/components/Log";
+import Cookie from "@/components/Cookie";
+import Todo from "@/components/Todo";
+import { site, projects, stills, log, showTodos } from "@/content/site";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -19,11 +22,11 @@ export default function Home() {
         <div className="hero2-text">
           <p className="hero-eyebrow">UX/UI · HCI · Product design</p>
           <h1 className="statement"><Statement /></h1>
-          <p className="hero-lede">{site.about.short.split(". ")[0]}.</p>
+          <p className="hero-lede">{site.hero.sub}</p>
         </div>
         <figure className="hero2-photo">
           {site.hero.photo ? <img src={site.hero.photo} alt={site.name} /> : null}
-          <figcaption>{site.hero.caption}</figcaption>
+          <figcaption><span>{site.hero.caption}</span><Cookie /></figcaption>
         </figure>
       </section>
 
@@ -39,17 +42,21 @@ export default function Home() {
               <div className="sel-meta">
                 <span className="counter">{pad(i + 1)}</span>
                 <h3 className="t">{p.name}</h3>
-                <span className="sub">{p.role} · {p.year}</span>
+                <span className="sub">{[p.role, p.year].filter(Boolean).join(" · ")}</span>
+                {p.outcome ? <p className="out">{p.outcome}</p> : null}
               </div>
             </Link>
           ))}
         </div>
       </section>
 
+      {log.length ? <Log entries={log} /> : showTodos ? <section className="log"><h2 className="log__h">Log</h2><Todo>Dated entries for the Log (shipped work, tests, talks, small experiments).</Todo></section> : null}
+
       <section className="duo2">
         <Link href="/about/" className="duo-tile">
           <span className="counter">About</span>
           <p>{site.about.short.split(". ").slice(1).join(". ")}</p>
+          {site.lookingFor ? <p className="looking"><b>Looking for:</b> {site.lookingFor}</p> : <Todo>Looking for: product design internship, [month YYYY], remote or Delhi NCR. Real details needed.</Todo>}
           <span className="strong">More about me <span className="arrow">→</span></span>
         </Link>
         <Link href="/stills/" className="duo-tile stills-tile">
