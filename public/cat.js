@@ -5,7 +5,7 @@
   cat.setAttribute("data-ready", "1");
   var btn = cat.querySelector("button");
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var x = 0, busy = false, W = 56;
+  var x = 0, busy = false, W = 76;
 
   function homeX() {
     var s = document.querySelector(".side");
