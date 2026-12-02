@@ -4,13 +4,22 @@ import "./globals.css";
 import Script from "next/script";
 import Sidebar from "@/components/Sidebar";
 import Cat from "@/components/Cat";
+import Coffee from "@/components/Coffee";
 import { site } from "@/content/site";
 
 const poppins = Poppins({ weight: ["300", "400", "500", "600"], subsets: ["latin"], variable: "--poppins-font", display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://kenishav-design.vercel.app"),
   title: { default: `${site.name}, Designer`, template: `%s · ${site.name}` },
   description: "Kenisha Verma is a product design student designing for the moment something goes wrong. UX, UI and HCI work: SignLingo, EV Trip Planner, Flexprice, Tonight's Pick.",
+  openGraph: {
+    title: `${site.name}, Designer`,
+    description: "I design for the moment things go wrong: a wrong sign, a dead charger, a group that can't decide.",
+    images: [{ url: "/images/hero.jpg", width: 1800, height: 1012, alt: `${site.name}, Designer` }],
+    type: "website",
+  },
+  twitter: { card: "summary_large_image", images: ["/images/hero.jpg"] },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -26,6 +35,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Sidebar />
           <main className="main" id="main">
             {children}
+            <footer className="site-foot">
+              <p className="credit">
+                Made with Claude and{" "}
+                <a href={site.links.credit} target="_blank" rel="noopener noreferrer">this Fred Again set</a>
+              </p>
+              <Coffee />
+            </footer>
           </main>
         </div>
         <div className="wipe" id="wipe" aria-hidden="true" />
