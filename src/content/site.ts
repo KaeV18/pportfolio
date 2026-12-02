@@ -1,6 +1,9 @@
 // Single source of truth for everything you will edit: links, copy, projects.
 // Replace every "#" and every [placeholder] here. No other file needs touching.
 
+// Preview builds set NEXT_PUBLIC_SHOW_TODO=1 so empty slots show as TODO boxes. The live build leaves it unset and hides them.
+export const showTodos = process.env.NEXT_PUBLIC_SHOW_TODO === "1";
+
 export const site = {
   name: "Kenisha Verma",
   role: "Product designer · Delhi NCR",
@@ -24,20 +27,28 @@ export const site = {
     { label: "Pinterest", href: "https://in.pinterest.com/kenishaverma18/" },
     { label: "X", href: "https://x.com/KenishaVerma" },
   ],
+  // Looking-for line (About card and About page). Kenisha fills this in; empty means it stays hidden on the live site.
+  lookingFor: "",
   nav: [
     { label: "Work", href: "/work/" },
+    { label: "Interactions", href: "/interactions/" },
     { label: "About", href: "/about/" },
     { label: "Stills", href: "/stills/" },
   ],
   hero: {
     photo: "/images/hero.jpg",
-    caption: "Taking life one biscuit at a time. 🍪",
+    caption: "Taking life one biscuit at a time.",
+    sub: "I design for the moment things go wrong: a wrong sign, a dead charger, a group that can't decide.",
     // The biggest text on the home page. `accent` must be a phrase inside `statement`; it is set in serif italic.
     statement: "The details are never just details.",
     accent: "never just details",
   },
   about: {
     short: "Product design student interested in UX, UI and how people use technology. I like travelling, cafés, music, badminton, dancing and cats, and I will happily spend hours organising things.",
+    // Part 2.5 slots. Kenisha writes these; empty ones stay hidden on the live site.
+    howIWork: [] as string[],
+    tools: "",
+    education: [] as string[],
     portraits: ["/images/me-3.jpg", "/images/me-4.jpg", "/images/me-2.jpg", "/images/me-1.jpg"], // reorder freely
     lead: "Hi, I\u2019m Kenisha.",
     paragraphs: [
@@ -53,7 +64,7 @@ export const site = {
 };
 
 export type Step = { label: string; caption: string; img?: string };
-export type Decision = { title: string; why: string; tradeoff: string; img?: string };
+export type Decision = { title: string; why: string; tradeoff: string; tried?: string; evidence?: string; img?: string };
 export type Shot = { src: string; caption: string; wide?: boolean };
 export type Project = {
   slug: string;
@@ -67,7 +78,11 @@ export type Project = {
   cover: string;
   problem?: string;
   constraints?: string;
-  stats?: { value: string; label: string }[];
+  stats?: { value: string; label: string; source?: string }[];
+  outcome?: string;
+  /** Content Kenisha still has to supply. Shown as TODO boxes in previews only. */
+  todos?: string[];
+  beforeAfter?: { before: string; after: string; beforeAlt: string; afterAlt: string; label?: string }[];
   process?: Step[];
   decisions?: Decision[];
   solution?: string;
@@ -79,6 +94,8 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "signlingo",
+    outcome: "Camera-based sign-language lessons that name the finger to fix",
+    todos: ["Team size and what Kenisha personally owned","Testing: number of users, sign success rate before and after the feedback change, one quote","Two interaction clips (finger-level feedback, hold-to-confirm ring)"],
     name: "SignLingo",
     year: "2026",
     claim: "A Duolingo-style web app that uses your camera to teach sign language and tells you which finger is wrong.",
@@ -94,7 +111,7 @@ export const projects: Project[] = [
     stats: [
       { value: "10", label: "sign languages" },
       { value: "167", label: "signs" },
-      { value: "0", label: "video uploaded; camera stays on device" },
+      { value: "On-device", label: "hand tracking; video never uploaded" },
     ],
     process: [
       { label: "Research", caption: "Framed the problem for learners who have no one to check their signs." },
@@ -135,6 +152,8 @@ export const projects: Project[] = [
   },
   {
     slug: "ev-trip-planner",
+    outcome: "A backup plan for when India’s chargers fail mid-trip",
+    todos: ["Which survey finding led to which screen","Prototype usability results","One decision marked Tried first"],
     name: "EV Trip Planner",
     year: "2026",
     claim: "A trip planner for Indian EV owners that predicts arrival battery and has a backup plan when a charger fails.",
@@ -148,8 +167,8 @@ export const projects: Project[] = [
     constraints:
       "Research was survey and secondary-source based, so the personas are hypotheses, not interview findings. The app had to work with weak signal on highways.",
     stats: [
-      { value: "84%", label: "of 37 audited Delhi chargers not working (IEEFA)" },
-      { value: "64–93%", label: "of claimed range delivered in tests (Autocar India)" },
+      { value: "84%", label: "of 37 audited Delhi chargers not working", source: "IEEFA" },
+      { value: "64–93%", label: "of claimed range delivered in tests", source: "Autocar India" },
       { value: "1,987", label: "Play Store reviews analysed" },
     ],
     process: [
@@ -197,6 +216,8 @@ export const projects: Project[] = [
   },
   {
     slug: "flexprice",
+    outcome: "Shipped settings redesign for a B2B billing console",
+    todos: ["Before and after images for each settings screen (same dimensions)","The specific friction removed","What shipped and who approved it","Two decision cards (why, trade-off)","Team field, or leave it hidden"],
     name: "Flexprice",
     year: "2026",
     claim: "Settings screens for a B2B billing console, designed during a product design apprenticeship.",
@@ -226,10 +247,12 @@ export const projects: Project[] = [
   },
   {
     slug: "tonights-pick",
+    outcome: "A one-pull answer to “what should we watch?”, live app",
+    todos: ["What the 3 testers did and what changed afterwards","Lever clip"],
     name: "Tonight’s Pick",
     year: "2026",
     claim: "A watchlist app that ends “what should we watch” with a slot-machine ticket draw.",
-    role: "Product designer and builder",
+    role: "Designer + builder",
     team: "Solo",
     duration: "Autumn 2026",
     tools: "Next.js, Vercel, Neon Postgres",
@@ -325,3 +348,18 @@ export const stills: string[] = [
 export const letterforms: { src: string; title: string; year: string; ratio: string }[] = [];
 export const STILL_RATIOS = ["4/5", "1/1", "3/2", "4/5", "3/2", "4/5", "1/1", "3/2", "4/5", "1/1", "4/5", "3/2"];
 export const LETTER_RATIOS = ["1/1", "4/5", "3/2", "4/5", "3/2", "1/1", "3/2", "1/1", "4/5"];
+
+// Interactions page (Part 3.1). Add a clip here once the MP4 and poster are in public/clips.
+export type Clip = { src: string; poster: string; title: string; caption: string; project: string; href?: string };
+export const clips: Clip[] = [];
+export const clipSlots = [
+  "SignLingo: finger-level feedback appearing on a wrong sign",
+  "SignLingo: hold-to-confirm ring (520 ms)",
+  "EV Trip Planner: station goes down, backup plan appears",
+  "Tonight’s Pick: pulling the lever, ticket prints",
+  "Flexprice: settings before and after (if allowed)",
+];
+
+// Log (Part 3.6). Entries come from Kenisha. Empty means the section stays hidden on the live site.
+export type LogEntry = { date: string; title: string; href?: string; tag?: string };
+export const log: LogEntry[] = [];
