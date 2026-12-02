@@ -18,7 +18,7 @@ export default function Work() {
             <Link href={`/work/${p.slug}/`} className="launch">
               {p.cover ? (
                 <div className="stage">
-                  <Ph src={p.cover} label="" />
+                  <Ph src={p.cover} label="" alt={`${p.name} project cover`} />
                 </div>
               ) : null}
               <div className="launch-meta">
@@ -29,7 +29,7 @@ export default function Work() {
                 <div className="lm-right">
                   <p className="claim">{p.claim}</p>
                   <div className="lm-foot">
-                    <span className="sub">{p.role} · {p.team} · {p.year}</span>
+                    <span className="sub">{[p.role, p.team, p.year].filter(Boolean).join(" · ")}</span>
                     <span className="strong">Case study <span className="arrow">→</span></span>
                   </div>
                 </div>
