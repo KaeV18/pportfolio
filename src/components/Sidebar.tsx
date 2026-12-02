@@ -62,7 +62,6 @@ export default function Sidebar() {
       <div className="side-body" id="side-body">
         <div className="side-inner">
           <p className="side-role rise" style={st(1)}>{site.role}</p>
-          <p className="side-intro rise" style={st(1)}>{site.about.short.split(". ")[0]}.</p>
           <div className="divider" />
           <p className="side-label">Sections</p>
           <nav className="nav" aria-label="Sections">
@@ -85,7 +84,6 @@ export default function Sidebar() {
               <a className="pill" href={site.links.resume} target="_blank" rel="noopener noreferrer">Resume ↗</a>
               <a className="pill" href={site.links.email}>Email</a>
             </div>
-            <Coffee />
 <div className="divider" style={{ margin: "12px 0 6px" }} />
             <Clock tz={site.timezone} city={site.city} />
             <div className="socials">
@@ -93,6 +91,7 @@ export default function Sidebar() {
                 <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer"><span>{s.label}</span></a>
               ))}
             </div>
+            <Coffee />
             <p className="credit">
               Made with Claude and{" "}
               <a href={site.links.credit} target="_blank" rel="noopener noreferrer">this Fred Again set</a>
